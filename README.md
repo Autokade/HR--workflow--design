@@ -1,6 +1,5 @@
 # HR Workflow Designer
-> Tredence Studio — Full Stack Engineering Intern Case Study  
-> React · TypeScript · @xyflow/react · Zustand · Vite
+
 
 ## Quick Start
 ```bash
