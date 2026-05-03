@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 import {
   addEdge,
   applyNodeChanges,
@@ -8,7 +8,7 @@ import {
   type NodeChange,
   type EdgeChange,
   type Connection,
-} from '@xyflow/react';
+} from "@xyflow/react";
 
 interface WorkflowState {
   nodes: Node[];
@@ -28,10 +28,10 @@ interface WorkflowState {
 
 const initialNodes: Node[] = [
   {
-    id: 'start-1',
-    type: 'start',
+    id: "start-1",
+    type: "start",
     position: { x: 400, y: 60 },
-    data: { label: 'Start', startTitle: 'HR Onboarding', metadata: [] },
+    data: { label: "Start", startTitle: "HR Onboarding", metadata: [] },
   },
 ];
 
@@ -47,14 +47,23 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
     set({ edges: applyEdgeChanges(changes, get().edges) }),
 
   onConnect: (connection) =>
-    set({ edges: addEdge({ ...connection, animated: true, style: { stroke: '#f97316', strokeWidth: 2 } }, get().edges) }),
+    set({
+      edges: addEdge(
+        {
+          ...connection,
+          animated: true,
+          style: { stroke: "#f97316", strokeWidth: 2 },
+        },
+        get().edges,
+      ),
+    }),
 
   setSelectedNode: (id) => set({ selectedNodeId: id }),
 
   updateNodeData: (id, data) =>
     set({
       nodes: get().nodes.map((n) =>
-        n.id === id ? { ...n, data: { ...n.data, ...data } } : n
+        n.id === id ? { ...n, data: { ...n.data, ...data } } : n,
       ),
     }),
 
@@ -77,7 +86,7 @@ export const useWorkflowStore = create<WorkflowState>((set, get) => ({
       const { nodes, edges } = JSON.parse(json);
       set({ nodes, edges, selectedNodeId: null });
     } catch {
-      alert('Invalid workflow JSON');
+      alert("Invalid workflow JSON");
     }
   },
 
